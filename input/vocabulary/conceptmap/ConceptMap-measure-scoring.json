@@ -71,6 +71,26 @@
               "equivalence": "equivalent"
             }
           ]
+        },
+        {
+          "code": "attestation",
+          "display": "Attestation",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "There is no HL7 V3 measure scoring code for attestation scoring"
+            }
+          ]
+        },
+        {
+          "code": "composite",
+          "display": "Composite",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "There is no HL7 V3 measure scoring code for composite scoring"
+            }
+          ]
         }
       ]
     }

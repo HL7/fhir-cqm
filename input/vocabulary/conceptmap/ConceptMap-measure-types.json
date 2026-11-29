@@ -40,6 +40,17 @@
           ]
         },
         {
+          "code": "intermediate-outcome",
+          "display": "Intermediate Outcome",
+          "target": [
+            {
+              "code": "INTERM-OM",
+              "display": "intermediate outcome measure type",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
           "code": "structure",
           "display": "Structure",
           "target": [
