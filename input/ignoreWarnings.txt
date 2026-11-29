@@ -134,7 +134,6 @@ INFORMATION: en/introduction.html: The html source contains the word 'SHALL' but
 INFORMATION: en/using-cql.html: The html source contains the word 'SHALL' but it is not in a text phrase marked as a conformance clause: 'UCWF:2.1 (Library Declaration)1. Any CQL library used by a FHIR artifact SHALL contain a library declaration.2. The library identifier SHALL be a valid un-quoted identifier and SHALL NOT contain underscores. The library identifier SHALL only contain alphanumeric characters.'
 
 # 2.0.0-ballot:008 - These examples are intentionally illustrating references to specific old versions of SNOMED
-WARNING: Library/EXM124: Library.dataRequirement[2].codeFilter[0].code[0]: The code cannot be checked because codeSystem 'http://snomed.info/sct' version 'http://snomed.info/sct/731000124108/version/201709' is not supported (The server does not support this code system)
 WARNING: Library/Terminology: Library.dataRequirement[1].codeFilter[0].code[0]: The code cannot be checked because codeSystem 'http://snomed.info/sct' version 'http://snomed.info/sct/731000124108/version/201709' is not supported (The server does not support this code system)
 WARNING: Measure/BCSComponent: Measure.contained[0]/*Library/effective-data-requirements*/.extension[0].value.ofType(Coding): The code cannot be checked because codeSystem 'http://snomed.info/sct' version 'http://snomed.info/sct/731000124108/version/201709' is not supported (The server does not support this code system)
 WARNING: Measure/BCSComponent: Measure.contained[0]/*Library/effective-data-requirements*/.extension[1].value.ofType(Coding): The code cannot be checked because codeSystem 'http://snomed.info/sct' version 'http://snomed.info/sct/731000124108/version/201709' is not supported (The server does not support this code system)
@@ -258,11 +257,11 @@ WARNING: MeasureReport/IGRatio-summary: MeasureReport.group[0].measureScore: A u
 WARNING: Measure/DiabetesCareWeightedComposite: Measure.group[0]: Measure Groups should have at least one population
 WARNING: Measure/PreventiveCareandWellnessWeightedComposite: Measure.group[0]: Measure Groups should have at least one population
 
-# 3.0.0-ballot:002 - CRMI 3.0.0 has not yet been published; the Shareable ValueSet profile links to its ballot location, which will resolve once CRMI publishes -- REMOVE this group once CRMI 3.0.0-ballot is published
-%crmi/3.0.0-202701-ballot/StructureDefinition-shareablevalueset.html%
-
-# 3.0.0-ballot:003 - The heading levels in the MeasureReport narrative are produced by the narrative generator, not by IG content
+# 3.0.0-ballot:003 - The heading levels in the MeasureReport and CapabilityStatement narratives are produced by the narrative generator, not by IG content
 %MeasureReport-testcase-example.html: The page skips a heading level: <h4> 'Strata' follows <h2>%
+%CapabilityStatement-authoring-measure-repository.html: The page skips a heading level: <h4> 'SHALL Support the Following Implementation Guides' (id=shallIGs) follows <h2>%
+%CapabilityStatement-publishable-measure-repository.html: The page skips a heading level: <h4> 'SHALL Support the Following Implementation Guides' (id=shallIGs) follows <h2>%
+%CapabilityStatement-shareable-measure-repository.html: The page skips a heading level: <h4> 'SHALL Support the Following Implementation Guides' (id=shallIGs) follows <h2>%
 
 # 3.0.0-ballot:004 - Measure observations are computed by measure evaluation, so they have no performer
 WARNING: MeasureReport/IGContinuousVariable-ada: MeasureReport.contained[0]/*Observation/ada-mobs*/: Best Practice Recommendation: In general, all observations should have a performer
@@ -275,9 +274,3 @@ WARNING: MeasureReport/IGContinuousVariable-gus: MeasureReport.contained[0]/*Obs
 %potential matches for the url 'http://hl7.org/fhir/StructureDefinition/%
 %potential matches for the url 'http://terminology.hl7.org/CodeSystem/%
 WARNING: ImplementationGuide/hl7.fhir.uv.cqm: ImplementationGuide.dependsOn[3]: The ImplementationGuide uses package hl7.fhir.uv.cql#3.0.0-ballot released on 2026-08-14, but the most recent appropriate version is 2.0.0. This reference is getting old and the more recent version should be considered
-
-# 3.0.0-ballot:006 - Colony forming units are inherently arbitrary units; the CAUTI example compares urine culture results using the units in which they are reported
-WARNING: CAUTIElements: The quantity unit '[CFU]/mL' is a UCUM arbitrary unit, whose meaning depends on the measurement procedure and is not comparable across contexts. Ensure that any comparison involving this unit is appropriate.
-
-# 3.0.0-ballot:007 - 'eq' is a valid code in the search-comparator code system, which the R5 Value Filter Comparator value set (used by the cross-version dataRequirement valueFilter extension) includes; tx.fhir.org cannot resolve search-comparator|5.0.0 when validating against an R4 context, so the code cannot be checked. This is a terminology server issue, not an issue with the example. Discussion on Zulip: https://chat.fhir.org/#narrow/channel/179252-IG-creation/topic/Code.20system.20and.20value.20set.20versions.20from.20extensions.20pack/with/640882355
-%The value provided ('eq') was not found in the value set 'Value Filter Comparator' (http://hl7.org/fhir/ValueSet/value-filter-comparator|5.0.0)%

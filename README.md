@@ -18,7 +18,13 @@ Full debugging information is available here:
 
 ## Local Build
 
-To initially build locally, clone the repository and run the following commands in order below in the root command:
+To build locally, download the latest [IG Publisher](https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar) into the `input-cache` folder and run it from the root of the repository:
+
+```
+java -jar input-cache/publisher.jar -ig .
+```
+
+The build scripts referenced below are not committed to this repository, in line with IG Publisher policy that scripts and programs do not belong in an IG repository. If you want to use them, get them from the [sample IG](https://github.com/FHIR/sample-ig) and copy them to the root of your local clone (they are ignored by git):
 
   1. **_updatePublisher[.bat | .sh]** - <i>Process retrieves the current version of the IG publisher and stores it within the input-cache folder. The IG publisher is updated on a regular basis but this process does not have to be executed for every instance of the publication process.</i>
 

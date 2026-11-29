@@ -257,7 +257,7 @@ NOTE: Provenance is not the preferred approach, this is provided only as an illu
 for what using Provenance could look like, and is not a tested pattern
 */
 define function "GetProvenance"(resource Resource):
-  singleton from ([Provenance: target in resource.id])
+  singleton from ([Provenance] P where exists (P.target T where GetId(T.reference) = resource.id))
 
 define function "GetMedicationCode"(request MedicationRequest):
   if request.medication is CodeableConcept then
